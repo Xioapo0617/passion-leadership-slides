@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>如何保持熱忱在帶領團隊及保險業務｜暖光人文建築風</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+/* === MANDATORY FIXED 16:9 STAGE (viewport-base.css) === */
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: var(--stage-bg, #181c20);
+}
+
+.deck-viewport {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    background: var(--stage-bg, #181c20);
+}
+
+.deck-stage {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    transform-origin: 0 0;
+    background: var(--bg-linen, #F6F2EA);
+}
+
+.slide {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    display: block;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    background: var(--bg-linen, #F6F2EA);
+}
+
+.slide.active,
+.slide.visible {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 1;
+}
+
+img,
+video,
+canvas,
+svg {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.deck-controls {
+    position: fixed;
+    left: 50%;
+    bottom: 22px;
+    transform: translateX(-50%);
+    z-index: 1000;
+}
+
+@media print {
+    html,
+    body {
+        width: 1920px;
+        height: auto;
+        overflow: visible;
+        background: #fff;
+    }
+
+    .deck-viewport {
+        position: static;
+        overflow: visible;
+        background: #fff;
+    }
+
+    .deck-stage {
+        position: static;
+        width: auto;
+        height: auto;
+        transform: none !important;
+        background: none;
+    }
+
+    .slide {
+        position: relative;
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        width: 1920px;
+        height: 1080px;
+        break-after: page;
+        page-break-after: always;
+    }
+
+    .slide:last-child {
+        break-after: auto;
+        page-break-after: auto;
+    }
+
+    .deck-controls,
+    .edit-hotzone,
+    .edit-toggle {
+        display: none !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.2s !important;
+    }
+}
+
+/* === THEME VARIABLES (WARM ARCHITECTURAL HUMANISM) === */
+:root {
+    --stage-bg: #181c20;
+    --bg-linen: #F6F2EA;
+    --bg-panel: #1F2A33;
+    --ink: #1F2A33;
+    --ink-soft: #5A646D;
+    --accent-amber: #B86B2B;
+    --accent-warm: #E7D8C3;
+    --rule-line: rgba(31, 42, 51, 0.16);
+    --font-serif: 'Noto Serif TC', 'Cormorant Garamond', serif;
+    --font-sans: 'Noto Sans TC', sans-serif;
+    --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+.slide {
+    background: var(--bg-linen);
+    color: var(--ink);
+    font-family: var(--font-sans);
+}
+
+/* Warm atmospheric halo */
+.warm-halo {
+    position: absolute;
+    right: -180px;
+    top: -160px;
+    width: 920px;
+    height: 920px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(184, 107, 43, 0.14) 0%, rgba(231, 216, 195, 0.08) 48%, transparent 72%);
+    pointer-events: none;
+}
+
+.warm-halo-bottom {
+    position: absolute;
+    left: -140px;
+    bottom: -200px;
+    width: 780px;
+    height: 780px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(184, 107, 43, 0.1) 0%, transparent 65%);
+    pointer-events: none;
+}
+
+/* Outer architectural frame */
+.frame-box {
+    position: absolute;
+    inset: 68px 88px;
+    border: 1px solid var(--rule-line);
+    display: flex;
+    flex-direction: column;
+}
+
+.frame-split {
+    position: absolute;
+    inset: 68px 88px;
+    border: 1px solid var(--rule-line);
+    display: grid;
+    grid-template-columns: 1fr 560px;
+}
+
+/* Reveal animations */
+.reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.75s var(--ease-soft), transform 0.75s var(--ease-soft);
+}
+
+.slide.visible .reveal {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.d1 { transition-delay: 0.08s; }
+.d2 { transition-delay: 0.18s; }
+.d3 { transition-delay: 0.28s; }
+.d4 { transition-delay: 0.38s; }
+.d5 { transition-delay: 0.48s; }
+
+/* === COMMON HEADER BAR === */
+.frame-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 56px;
+    border-bottom: 1px solid var(--rule-line);
+}
+
+.header-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 21px;
+    font-weight: 500;
+    color: var(--accent-amber);
+    letter-spacing: 0.04em;
+}
+
+.amber-bar {
+    width: 44px;
+    height: 3px;
+    background: var(--accent-amber);
+    display: inline-block;
+}
+
+.header-page {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 30px;
+    color: var(--ink-soft);
+}
+
+.slide-title-serif {
+    font-family: var(--font-serif);
+    font-weight: 900;
+    font-size: 62px;
+    line-height: 1.25;
+    margin: 0;
+    color: var(--ink);
+}
+
+/* === SLIDE 1: COVER + TWO QUESTIONS === */
+.s1-left {
+    padding: 56px 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-right: 1px solid var(--rule-line);
+}
+
+.s1-title {
+    font-family: var(--font-serif);
+    font-weight: 900;
+    font-size: 74px;
+    line-height: 1.22;
+    margin: 0 0 24px 0;
+    color: var(--ink);
+}
+
+.s1-sub {
+    font-size: 29px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    margin: 0 0 36px 0;
+}
+
+.s1-questions {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding-top: 28px;
+    border-top: 1px solid var(--rule-line);
+}
+
+.s1-q-row {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 16px;
+    align-items: baseline;
+}
+
+.s1-q-tag {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--accent-amber);
+}
+
+.s1-q-body {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 25px;
+    line-height: 1.45;
+    margin: 0;
+}
+
+.s1-bottom {
+    display: flex;
+    justify-content: space-between;
+    font-size: 20px;
+    color: var(--ink-soft);
+    padding-top: 22px;
+    border-top: 1px solid var(--rule-line);
+}
+
+.right-anchor {
+    background: var(--bg-panel);
+    color: var(--bg-linen);
+    padding: 56px 52px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.anchor-index {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 52px;
+    color: var(--accent-amber);
+    line-height: 1;
+}
+
+.vertical-quote-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 32px;
+}
+
+.vertical-quote {
+    writing-mode: vertical-rl;
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 35px;
+    line-height: 1.7;
+    letter-spacing: 0.08em;
+    color: var(--bg-linen);
+    margin: 0;
+    height: 460px;
+}
+
+.vertical-divider {
+    width: 2px;
+    height: 360px;
+    background: linear-gradient(to bottom, transparent, var(--accent-amber), transparent);
+}
+
+.anchor-footer {
+    border-top: 1px solid rgba(246, 242, 234, 0.2);
+    padding-top: 22px;
+    font-size: 21px;
+    color: var(--accent-warm);
+}
+
+/* === SLIDE 2: MISSION + RESPONSIBILITIES === */
+.s2-content {
+    flex: 1;
+    padding: 48px 56px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.s2-flow {
+    display: grid;
+    grid-template-columns: 1fr 48px 1fr 48px 1.2fr;
+    align-items: center;
+    margin: 28px 0;
+}
+
+.s2-step {
+    border: 1px solid var(--rule-line);
+    padding: 36px 32px;
+    background: rgba(255, 255, 255, 0.45);
+}
+
+.s2-step.is-dark {
+    background: var(--bg-panel);
+    color: var(--bg-linen);
+    border-color: var(--bg-panel);
+}
+
+.s2-step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 36px;
+    color: var(--accent-amber);
+}
+
+.s2-step-text {
+    font-family: var(--font-serif);
+    font-weight: 900;
+    font-size: 38px;
+    margin: 12px 0 0 0;
+}
+
+.s2-arrow {
+    text-align: center;
+    font-size: 32px;
+    color: var(--accent-amber);
+}
+
+.s2-resp-grid {
+    display: grid;
+    grid-template-columns: 320px repeat(3, 1fr);
+    border-top: 1px solid var(--rule-line);
+    border-bottom: 1px solid var(--rule-line);
+}
+
+.s2-resp-lead {
+    padding: 36px 32px 36px 0;
+    border-right: 1px solid var(--rule-line);
+    font-family: var(--font-serif);
+    font-weight: 900;
+    font-size: 34px;
+    line-height: 1.45;
+    color: var(--accent-amber);
+}
+
+.s2-resp-col {
+    padding: 36px 32px;
+    border-right: 1px solid var(--rule-line);
+}
+
+.s2-resp-col:last-child {
+    border-right: none;
+}
+
+.s2-resp-dir {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    margin-bottom: 12px;
+}
+
+.s2-resp-val {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 30px;
+    line-height: 1.4;
+}
+
+/* === SLIDE 3: EMOTION + MICRO GOALS === */
+.s3-content {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+}
+
+.s3-left {
+    padding: 48px 56px;
+    border-right: 1px solid var(--rule-line);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.s3-right {
+    padding: 48px 56px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.s3-reality-box {
+    border-left: 4px solid var(--accent-amber);
+    padding: 12px 0 12px 28px;
+}
+
+.s3-label {
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--accent-amber);
+    margin-bottom: 14px;
+}
+
+.s3-body-big {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 34px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.s3-quote-panel {
+    background: var(--bg-panel);
+    color: var(--bg-linen);
+    padding: 40px 42px;
+}
+
+.s3-quote-panel .s3-label {
+    color: var(--accent-warm);
+}
+
+.s3-tasks {
+    display: flex;
+    flex-direction: column;
+}
+
+.s3-task-row {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    align-items: center;
+    padding: 28px 0;
+    border-top: 1px solid var(--rule-line);
+}
+
+.s3-task-row:last-child {
+    border-bottom: 1px solid var(--rule-line);
+}
+
+.s3-task-ord {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 44px;
+    color: var(--accent-amber);
+}
+
+.s3-task-name {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 34px;
+}
+
+/* === SLIDE 4: JOURNEY TIMELINE === */
+.s4-content {
+    flex: 1;
+    padding: 44px 56px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.s4-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--rule-line);
+    border-bottom: 1px solid var(--rule-line);
+    height: 580px;
+}
+
+.s4-col {
+    padding: 40px 32px;
+    border-right: 1px solid var(--rule-line);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.s4-col:last-child {
+    border-right: none;
+}
+
+.s4-col.is-pivot {
+    background: var(--bg-panel);
+    color: var(--bg-linen);
+}
+
+.s4-ord {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 64px;
+    color: var(--accent-amber);
+    line-height: 1;
+}
+
+.s4-kicker {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    margin: 16px 0 12px;
+}
+
+.s4-col.is-pivot .s4-kicker {
+    color: var(--accent-warm);
+}
+
+.s4-text {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 33px;
+    line-height: 1.45;
+    margin: 0;
+}
+
+.s4-foot {
+    padding-top: 20px;
+    border-top: 1px solid var(--rule-line);
+    font-size: 22px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+}
+
+.s4-col.is-pivot .s4-foot {
+    border-top-color: rgba(246, 242, 234, 0.22);
+    color: var(--accent-warm);
+}
+
+/* === SLIDE 5: TAKEAWAYS + COMMITMENT === */
+.s5-content {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.12fr 0.88fr;
+}
+
+.s5-left {
+    padding: 44px 56px;
+    border-right: 1px solid var(--rule-line);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.s5-item {
+    padding: 26px 0;
+    border-top: 1px solid var(--rule-line);
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    align-items: start;
+}
+
+.s5-item:last-child {
+    border-bottom: 1px solid var(--rule-line);
+}
+
+.s5-ord {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 40px;
+    color: var(--accent-amber);
+}
+
+.s5-txt {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 31px;
+    line-height: 1.45;
+}
+
+.s5-right {
+    background: var(--bg-panel);
+    color: var(--bg-linen);
+    padding: 48px 52px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.commit-card {
+    border: 1px dashed rgba(231, 216, 195, 0.55);
+    padding: 36px 36px;
+    flex: 1;
+    margin: 24px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.commit-placeholder {
+    font-family: var(--font-serif);
+    font-weight: 900;
+    font-size: 48px;
+    color: var(--accent-warm);
+}
+
+.closing-quote {
+    font-family: var(--font-serif);
+    font-weight: 900;
+    font-size: 42px;
+    line-height: 1.38;
+    color: var(--bg-linen);
+    margin: 12px 0 0 0;
+}
+
+/* === DECK CONTROLS (OUTSIDE STAGE) === */
+.deck-controls {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 18px;
+    background: rgba(31, 42, 51, 0.9);
+    border: 1px solid rgba(231, 216, 195, 0.35);
+    border-radius: 999px;
+    color: #F6F2EA;
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 14px;
+}
+
+.deck-btn {
+    background: transparent;
+    border: 1px solid rgba(231, 216, 195, 0.4);
+    color: #F6F2EA;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    display: grid;
+    place-items: center;
+}
+
+.deck-btn:hover {
+    background: #B86B2B;
+    border-color: #B86B2B;
+}
+
+.deck-counter {
+    min-width: 64px;
+    text-align: center;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+}
+
+/* === INLINE EDITING UI === */
+.edit-hotzone {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 80px;
+    height: 80px;
+    z-index: 10000;
+    cursor: pointer;
+}
+
+.edit-toggle {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 10001;
+    background: #1F2A33;
+    color: #F6F2EA;
+    border: 1px solid #B86B2B;
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.edit-toggle.show,
+.edit-toggle.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.edit-toggle.active {
+    background: #B86B2B;
+    color: #fff;
+}
+
+[contenteditable="true"] {
+    outline: 2px dashed #B86B2B;
+    outline-offset: 4px;
+}
+</style>
+</head>
+<body>
+<div class="edit-hotzone" title="編輯模式 (E)"></div>
+<button class="edit-toggle" id="editToggle" title="切換文字編輯 (E) / Ctrl+S 儲存">✏️ 編輯文字 (E)</button>
+
+<div class="deck-viewport">
+    <main class="deck-stage" id="deckStage">
+
+        <!-- === SLIDE 1: 開場 === -->
+        <section class="slide active visible" aria-label="第 1 頁：開場">
+            <div class="warm-halo"></div>
+            <div class="frame-split">
+                <div class="s1-left">
+                    <div class="header-tag reveal d1">
+                        <span class="amber-bar"></span>
+                        <span>晉升處長培訓課程｜開幕作業報告</span>
+                    </div>
+
+                    <div>
+                        <h1 class="s1-title reveal d2">
+                            如何保持熱忱在<br>帶領團隊及保險業務
+                        </h1>
+                        <p class="s1-sub reveal d2">
+                            向資深處長請教的心得報告｜採訪對象：從業約 15 年的資深處長
+                        </p>
+
+                        <div class="s1-questions reveal d3">
+                            <div class="s1-q-row">
+                                <span class="s1-q-tag">問題一</span>
+                                <p class="s1-q-body">為什麼 15 年來熱忱與工作態度始終如一？</p>
+                            </div>
+                            <div class="s1-q-row">
+                                <span class="s1-q-tag">問題二</span>
+                                <p class="s1-q-body">團隊成員背景、個性差異極大，過半不聽話甚至叛逆，如何對每個人保持一樣的熱忱與專業？</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="s1-bottom reveal d4">
+                        <span>聽眾｜同梯學員與授課講師</span>
+                        <span>報告時間約 5 分鐘｜共 5 頁</span>
+                    </div>
+                </div>
+
+                <aside class="right-anchor reveal d3">
+                    <div class="anchor-index">01 / 05</div>
+                    <div class="vertical-quote-wrap">
+                        <p class="vertical-quote">熱忱，是使命感的結果。</p>
+                        <div class="vertical-divider"></div>
+                        <p class="vertical-quote">幫助人成功，比自己成功更喜悅</p>
+                    </div>
+                    <div class="anchor-footer">開場｜我帶著兩個問題去請教</div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- === SLIDE 2: 答案一 === -->
+        <section class="slide" aria-label="第 2 頁：答案一">
+            <div class="warm-halo"></div>
+            <div class="frame-box">
+                <header class="frame-header">
+                    <div class="header-tag"><span class="amber-bar"></span><span>答案一</span></div>
+                    <div class="header-page">02 / 05</div>
+                </header>
+
+                <div class="s2-content">
+                    <h2 class="slide-title-serif reveal d1">熱忱不是心情，是使命感</h2>
+
+                    <div class="s2-flow reveal d2">
+                        <div class="s2-step">
+                            <div class="s2-step-num">01</div>
+                            <div class="s2-step-text">找到使命</div>
+                        </div>
+                        <div class="s2-arrow">→</div>
+                        <div class="s2-step">
+                            <div class="s2-step-num">02</div>
+                            <div class="s2-step-text">產生責任</div>
+                        </div>
+                        <div class="s2-arrow">→</div>
+                        <div class="s2-step is-dark">
+                            <div class="s2-step-num">03</div>
+                            <div class="s2-step-text">負責到底、不停下來</div>
+                        </div>
+                    </div>
+
+                    <div class="s2-resp-grid reveal d3">
+                        <div class="s2-resp-lead">怕屬員<br>收入不好</div>
+                        <div class="s2-resp-col">
+                            <div class="s2-resp-dir">對上</div>
+                            <div class="s2-resp-val">不讓經理、協理失望</div>
+                        </div>
+                        <div class="s2-resp-col">
+                            <div class="s2-resp-dir">對下</div>
+                            <div class="s2-resp-val">不讓屬員失望</div>
+                        </div>
+                        <div class="s2-resp-col">
+                            <div class="s2-resp-dir">身後</div>
+                            <div class="s2-resp-val">不讓家人失望</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- === SLIDE 3: 答案二 === -->
+        <section class="slide" aria-label="第 3 頁：答案二">
+            <div class="warm-halo-bottom"></div>
+            <div class="frame-box">
+                <header class="frame-header">
+                    <div class="header-tag"><span class="amber-bar"></span><span>答案二｜團隊帶領</span></div>
+                    <div class="header-page">03 / 05</div>
+                </header>
+
+                <div class="s3-content">
+                    <div class="s3-left">
+                        <h2 class="slide-title-serif reveal d1" style="font-size: 56px;">
+                            先消化情緒，<br>再分化目標
+                        </h2>
+
+                        <div class="s3-reality-box reveal d2">
+                            <div class="s3-label">接受現實</div>
+                            <p class="s3-body-big">
+                                每個人的情緒與家庭狀況會反覆發生，改變不了，也不用改變
+                            </p>
+                        </div>
+
+                        <div class="s3-quote-panel reveal d3">
+                            <div class="s3-label">處長原話</div>
+                            <p class="s3-body-big">
+                                「幫助人成功，會比自己成功更加的喜悅」
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="s3-right reveal d2">
+                        <div>
+                            <div class="s3-label">依能力高低量身訂目標，拆成小任務</div>
+                            <h3 class="slide-title-serif" style="font-size: 42px;">並實際協助達成</h3>
+                        </div>
+
+                        <div class="s3-tasks">
+                            <div class="s3-task-row">
+                                <span class="s3-task-ord">01</span>
+                                <span class="s3-task-name">今天拜訪兩位</span>
+                            </div>
+                            <div class="s3-task-row">
+                                <span class="s3-task-ord">02</span>
+                                <span class="s3-task-name">本週業績目標</span>
+                            </div>
+                            <div class="s3-task-row">
+                                <span class="s3-task-ord">03</span>
+                                <span class="s3-task-name">本週整合行銷工作</span>
+                            </div>
+                        </div>
+
+                        <div style="font-size: 22px; color: var(--ink-soft);">
+                            先消化情緒 → 再分化目標 → 陪著做到
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- === SLIDE 4: 答案三 === -->
+        <section class="slide" aria-label="第 4 頁：答案三">
+            <div class="warm-halo"></div>
+            <div class="frame-box">
+                <header class="frame-header">
+                    <div class="header-tag"><span class="amber-bar"></span><span>答案三｜資深處長的歷程</span></div>
+                    <div class="header-page">04 / 05</div>
+                </header>
+
+                <div class="s4-content">
+                    <h2 class="slide-title-serif reveal d1">他自己也曾經是吊車尾</h2>
+
+                    <div class="s4-grid">
+                        <article class="s4-col reveal d2">
+                            <div>
+                                <div class="s4-ord">01</div>
+                                <div class="s4-kicker">起點</div>
+                                <p class="s4-text">進國泰前七、八年，業績一直在最底端</p>
+                            </div>
+                            <div class="s4-foot">走過最底端的時期</div>
+                        </article>
+
+                        <article class="s4-col is-pivot reveal d3">
+                            <div>
+                                <div class="s4-ord">02</div>
+                                <div class="s4-kicker">轉折</div>
+                                <p class="s4-text">想通「我沒有比別人差」，決定增員、成立自己的推展處</p>
+                            </div>
+                            <div class="s4-foot">從想通到承擔</div>
+                        </article>
+
+                        <article class="s4-col reveal d4">
+                            <div>
+                                <div class="s4-ord">03</div>
+                                <div class="s4-kicker">成長</div>
+                                <p class="s4-text">給自己一段時間，跟著推展處一起成長</p>
+                            </div>
+                            <div class="s4-foot">過程中有前輩與貴人相助</div>
+                        </article>
+
+                        <article class="s4-col reveal d5">
+                            <div>
+                                <div class="s4-ord">04</div>
+                                <div class="s4-kicker">站穩之後</div>
+                                <p class="s4-text">大家認定他就是這麼厲害</p>
+                            </div>
+                            <div class="s4-foot">他反而更不能放棄任何一件事</div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- === SLIDE 5: 我的收穫 === -->
+        <section class="slide" aria-label="第 5 頁：我的收穫">
+            <div class="frame-box">
+                <header class="frame-header">
+                    <div class="header-tag"><span class="amber-bar"></span><span>我的收穫</span></div>
+                    <div class="header-page">05 / 05</div>
+                </header>
+
+                <div class="s5-content">
+                    <div class="s5-left">
+                        <h2 class="slide-title-serif reveal d1" style="font-size: 54px;">先回答自己，再帶別人</h2>
+
+                        <div>
+                            <div class="s5-item reveal d2">
+                                <span class="s5-ord">01</span>
+                                <div class="s5-txt">不跟別人比，跟自己比：<br>比昨天的自己進步，就是成功</div>
+                            </div>
+                            <div class="s5-item reveal d3">
+                                <span class="s5-ord">02</span>
+                                <div class="s5-txt">遇到阻礙就是學習；<br>目標分化，一步一步走</div>
+                            </div>
+                            <div class="s5-item reveal d4">
+                                <span class="s5-ord">03</span>
+                                <div class="s5-txt">先問自己：<br>我真心想要什麼？</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <aside class="s5-right reveal d3">
+                        <div class="commit-card">
+                            <span style="font-size: 22px; font-weight: 700; color: var(--accent-amber);">我的承諾</span>
+                            <div class="commit-placeholder">（待填）</div>
+                        </div>
+
+                        <div>
+                            <span style="font-size: 20px; color: var(--accent-warm);">收尾金句</span>
+                            <p class="closing-quote">幫助人成功，<br>比自己成功更喜悅</p>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<div class="deck-controls" aria-label="簡報控制列">
+    <button class="deck-btn" id="prevBtn" title="上一頁 (←)">←</button>
+    <span class="deck-counter" id="slideCounter">1 / 5</span>
+    <button class="deck-btn" id="nextBtn" title="下一頁 (→)">→</button>
+</div>
+
+<script>
+/* === SLIDE PRESENTATION CONTROLLER === */
+class SlidePresentation {
+    constructor() {
+        this.slides = Array.from(document.querySelectorAll('.slide'));
+        this.stage = document.getElementById('deckStage');
+        this.counter = document.getElementById('slideCounter');
+        this.prevBtn = document.getElementById('prevBtn');
+        this.nextBtn = document.getElementById('nextBtn');
+        this.currentSlide = 0;
+        this.wheelLock = false;
+
+        this.setupStageScale();
+        this.setupKeyboardNav();
+        this.setupTouchNav();
+        this.setupWheelNav();
+        this.setupButtons();
+        this.showSlide(0);
+    }
+
+    setupStageScale() {
+        const fit = () => {
+            const factor = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+            const x = (window.innerWidth - 1920 * factor) / 2;
+            const y = (window.innerHeight - 1080 * factor) / 2;
+            this.stage.style.transform = `translate(${x}px, ${y}px) scale(${factor})`;
+        };
+        fit();
+        window.addEventListener('resize', fit);
+    }
+
+    setupKeyboardNav() {
+        document.addEventListener('keydown', (e) => {
+            if (e.target.getAttribute('contenteditable') === 'true') return;
+            if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+                e.preventDefault();
+                this.next();
+            } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+                e.preventDefault();
+                this.prev();
+            }
+        });
+    }
+
+    setupTouchNav() {
+        let startX = 0;
+        document.addEventListener('touchstart', (e) => {
+            startX = e.changedTouches[0].clientX;
+        }, { passive: true });
+        document.addEventListener('touchend', (e) => {
+            const dx = e.changedTouches[0].clientX - startX;
+            if (Math.abs(dx) > 50) {
+                if (dx < 0) this.next();
+                else this.prev();
+            }
+        }, { passive: true });
+    }
+
+    setupWheelNav() {
+        document.addEventListener('wheel', (e) => {
+            if (this.wheelLock) return;
+            if (Math.abs(e.deltaY) < 25) return;
+            this.wheelLock = true;
+            if (e.deltaY > 0) this.next();
+            else this.prev();
+            setTimeout(() => { this.wheelLock = false; }, 450);
+        }, { passive: true });
+    }
+
+    setupButtons() {
+        this.prevBtn.addEventListener('click', () => this.prev());
+        this.nextBtn.addEventListener('click', () => this.next());
+    }
+
+    next() {
+        if (this.currentSlide < this.slides.length - 1) this.showSlide(this.currentSlide + 1);
+    }
+
+    prev() {
+        if (this.currentSlide > 0) this.showSlide(this.currentSlide - 1);
+    }
+
+    showSlide(index) {
+        this.currentSlide = Math.max(0, Math.min(index, this.slides.length - 1));
+        this.slides.forEach((slide, i) => {
+            const active = i === this.currentSlide;
+            slide.classList.toggle('active', active);
+            slide.classList.toggle('visible', active);
+        });
+        this.counter.textContent = `${this.currentSlide + 1} / ${this.slides.length}`;
+    }
+}
+
+/* === INLINE TEXT EDITOR === */
+class InlineEditor {
+    constructor(storageKey) {
+        this.storageKey = storageKey;
+        this.isActive = false;
+        this.editableNodes = Array.from(document.querySelectorAll('h1, h2, h3, p, .commit-placeholder, .s5-txt, .s3-task-name, .s2-resp-val, .s2-step-text'));
+        this.restore();
+    }
+
+    toggleEditMode() {
+        this.isActive = !this.isActive;
+        const btn = document.getElementById('editToggle');
+        btn.classList.toggle('active', this.isActive);
+        btn.textContent = this.isActive ? '✅ 完成編輯 (E)' : '✏️ 編輯文字 (E)';
+        this.editableNodes.forEach((el) => {
+            el.setAttribute('contenteditable', this.isActive ? 'true' : 'false');
+        });
+        if (!this.isActive) this.save();
+    }
+
+    save() {
+        const data = this.editableNodes.map((el) => el.innerHTML);
+        try {
+            localStorage.setItem(this.storageKey, JSON.stringify(data));
+        } catch (err) {}
+    }
+
+    restore() {
+        try {
+            const raw = localStorage.getItem(this.storageKey);
+            if (!raw) return;
+            const data = JSON.parse(raw);
+            if (Array.isArray(data) && data.length === this.editableNodes.length) {
+                this.editableNodes.forEach((el, idx) => { el.innerHTML = data[idx]; });
+            }
+        } catch (err) {}
+    }
+}
+
+new SlidePresentation();
+const editor = new InlineEditor('passion-slides-warm-humanist-v1');
+
+const hotzone = document.querySelector('.edit-hotzone');
+const editToggle = document.getElementById('editToggle');
+let hideTimeout = null;
+
+editToggle.addEventListener('click', () => editor.toggleEditMode());
+hotzone.addEventListener('mouseenter', () => {
+    clearTimeout(hideTimeout);
+    editToggle.classList.add('show');
+});
+hotzone.addEventListener('mouseleave', () => {
+    hideTimeout = setTimeout(() => {
+        if (!editor.isActive) editToggle.classList.remove('show');
+    }, 400);
+});
+editToggle.addEventListener('mouseenter', () => clearTimeout(hideTimeout));
+editToggle.addEventListener('mouseleave', () => {
+    hideTimeout = setTimeout(() => {
+        if (!editor.isActive) editToggle.classList.remove('show');
+    }, 400);
+});
+hotzone.addEventListener('click', () => editor.toggleEditMode());
+
+document.addEventListener('keydown', (e) => {
+    if ((e.key === 'e' || e.key === 'E') && e.target.getAttribute('contenteditable') !== 'true') {
+        editor.toggleEditMode();
+    }
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+        e.preventDefault();
+        editor.save();
+    }
+});
+</script>
+</body>
+</html>
