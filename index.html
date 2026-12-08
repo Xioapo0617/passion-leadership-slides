@@ -260,7 +260,8 @@ svg {
     padding: 56px 64px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: center;
+    gap: 32px;
     border-right: 1px solid var(--rule-line);
 }
 
@@ -299,15 +300,17 @@ svg {
 
 .s1-q-row {
     display: grid;
-    grid-template-columns: 110px 1fr;
-    gap: 16px;
-    align-items: baseline;
+    grid-template-columns: 84px 1fr;
+    gap: 18px;
+    align-items: start;
 }
 
 .s1-q-tag {
     font-size: 20px;
     font-weight: 700;
     color: var(--accent-amber);
+    padding-top: 4px;
+    white-space: nowrap;
 }
 
 .s1-q-body {
@@ -328,15 +331,20 @@ svg {
 }
 
 .right-anchor {
+    position: relative;
     background: var(--bg-panel);
     color: var(--bg-linen);
     padding: 56px 52px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: center;
+    align-items: center;
 }
 
 .anchor-index {
+    position: absolute;
+    top: 56px;
+    left: 52px;
     font-family: 'Cormorant Garamond', serif;
     font-style: italic;
     font-weight: 600;
@@ -349,7 +357,7 @@ svg {
     display: flex;
     justify-content: center;
     align-items: center;
-    margin: auto 0;
+    padding-top: 52px;
 }
 
 .vertical-quote {
@@ -459,11 +467,12 @@ svg {
 }
 
 .s3-left {
-    padding: 48px 56px;
+    padding: 56px 56px;
     border-right: 1px solid var(--rule-line);
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: center;
+    gap: 52px;
 }
 
 .s3-right {
@@ -475,7 +484,7 @@ svg {
 
 .s3-reality-box {
     border-left: 4px solid var(--accent-amber);
-    padding: 24px 32px;
+    padding: 32px 36px;
     background: rgba(255, 255, 255, 0.42);
 }
 
@@ -483,25 +492,15 @@ svg {
     font-size: 21px;
     font-weight: 700;
     color: var(--accent-amber);
-    margin-bottom: 12px;
+    margin-bottom: 16px;
 }
 
 .s3-body-big {
     font-family: var(--font-serif);
     font-weight: 700;
-    font-size: 32px;
-    line-height: 1.52;
+    font-size: 36px;
+    line-height: 1.6;
     margin: 0;
-}
-
-.s3-quote-panel {
-    background: var(--bg-panel);
-    color: var(--bg-linen);
-    padding: 34px 38px;
-}
-
-.s3-quote-panel .s3-label {
-    color: var(--accent-warm);
 }
 
 .s3-tasks {
@@ -902,13 +901,6 @@ svg {
                             <div class="s3-label">接受現實</div>
                             <p class="s3-body-big">
                                 每個人的情緒與家庭狀況會反覆發生，改變不了，也不用改變
-                            </p>
-                        </div>
-
-                        <div class="s3-quote-panel reveal d3">
-                            <div class="s3-label">處長原話</div>
-                            <p class="s3-body-big">
-                                「幫助人成功，會比自己成功更加的喜悅」
                             </p>
                         </div>
                     </div>
