@@ -255,9 +255,9 @@ svg {
     color: var(--ink);
 }
 
-/* === SLIDE 1: COVER + TWO QUESTIONS === */
+/* === SLIDE 1: COVER === */
 .s1-left {
-    padding: 56px 64px;
+    padding: 64px 72px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -268,57 +268,96 @@ svg {
 .s1-title {
     font-family: var(--font-serif);
     font-weight: 900;
-    font-size: 74px;
-    line-height: 1.22;
-    margin: 0 0 24px 0;
+    font-size: 82px;
+    line-height: 1.24;
+    margin: 0 0 28px 0;
     color: var(--ink);
 }
 
-.s1-sub {
-    font-size: 26px;
-    font-weight: 500;
-    line-height: 1.45;
-    color: var(--ink-soft);
-    margin: 0 0 10px 0;
-}
-
-.s1-presenter {
-    font-size: 23px;
-    font-weight: 700;
-    color: var(--accent-amber);
-    letter-spacing: 0.04em;
+.s1-rule {
+    width: 72px;
+    height: 3px;
+    background: var(--accent-amber);
     margin: 0 0 28px 0;
 }
 
-.s1-questions {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    padding-top: 28px;
-    border-top: 1px solid var(--rule-line);
+.s1-sub {
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    margin: 0 0 12px 0;
 }
 
-.s1-q-row {
-    display: grid;
-    grid-template-columns: 84px 1fr;
-    gap: 18px;
-    align-items: start;
-}
-
-.s1-q-tag {
-    font-size: 20px;
+.s1-presenter {
+    font-size: 26px;
     font-weight: 700;
     color: var(--accent-amber);
-    padding-top: 4px;
-    white-space: nowrap;
+    letter-spacing: 0.04em;
+    margin: 0;
 }
 
-.s1-q-body {
+/* === SLIDE 2: TWO QUESTIONS === */
+.s2q-content {
+    flex: 1;
+    padding: 48px 56px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.s2q-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+    margin: 24px 0;
+}
+
+.s2q-card {
+    border: 1px solid var(--rule-line);
+    border-top: 4px solid var(--accent-amber);
+    background: rgba(255, 255, 255, 0.45);
+    padding: 44px 44px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 20px;
+}
+
+.s2q-tag {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 42px;
+    color: var(--accent-amber);
+    line-height: 1;
+}
+
+.s2q-label {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--accent-amber);
+    letter-spacing: 0.06em;
+}
+
+.s2q-body {
     font-family: var(--font-serif);
     font-weight: 700;
-    font-size: 25px;
-    line-height: 1.45;
+    font-size: 34px;
+    line-height: 1.55;
+    color: var(--ink);
     margin: 0;
+}
+
+.s2q-note {
+    border-left: 4px solid var(--accent-amber);
+    padding: 18px 28px;
+    background: var(--bg-panel);
+    color: var(--bg-linen);
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 30px;
+    line-height: 1.5;
 }
 
 .s1-bottom {
@@ -791,37 +830,27 @@ svg {
 <div class="deck-viewport">
     <main class="deck-stage" id="deckStage">
 
-        <!-- === SLIDE 1: 開場 === -->
-        <section class="slide active visible" aria-label="第 1 頁：開場">
+        <!-- === SLIDE 1: 封面 === -->
+        <section class="slide active visible" aria-label="第 1 頁：封面">
             <div class="warm-halo"></div>
             <div class="frame-split">
                 <div class="s1-left">
                     <div>
-                        <h1 class="s1-title reveal d2">
+                        <h1 class="s1-title reveal d1">
                             如何保持熱忱在<br>帶領團隊及保險業務
                         </h1>
+                        <div class="s1-rule reveal d2"></div>
                         <p class="s1-sub reveal d2">
                             資深處長請教心得報告｜採訪對象：從業約 15 年
                         </p>
-                        <p class="s1-presenter reveal d2">
+                        <p class="s1-presenter reveal d3">
                             報告人：蔡博丞
                         </p>
-
-                        <div class="s1-questions reveal d3">
-                            <div class="s1-q-row">
-                                <span class="s1-q-tag">問題一</span>
-                                <p class="s1-q-body">為什麼 15 年來熱忱與工作態度始終如一？</p>
-                            </div>
-                            <div class="s1-q-row">
-                                <span class="s1-q-tag">問題二</span>
-                                <p class="s1-q-body">團隊成員背景、個性差異極大，過半不聽話甚至叛逆，如何對每個人保持一樣的熱忱與專業？</p>
-                            </div>
-                        </div>
                     </div>
                 </div>
 
                 <aside class="right-anchor reveal d3">
-                    <div class="anchor-index">01 / 05</div>
+                    <div class="anchor-index">01 / 06</div>
                     <div class="vertical-quote-wrap">
                         <p class="vertical-quote">熱忱，是使命感的結果。</p>
                     </div>
@@ -829,13 +858,44 @@ svg {
             </div>
         </section>
 
-        <!-- === SLIDE 2: 答案一 === -->
-        <section class="slide" aria-label="第 2 頁：答案一">
+        <!-- === SLIDE 2: 兩個問題 === -->
+        <section class="slide" aria-label="第 2 頁：開場提問">
+            <div class="warm-halo"></div>
+            <div class="frame-box">
+                <header class="frame-header">
+                    <div class="header-tag"><span class="amber-bar"></span><span>開場｜兩個問題</span></div>
+                    <div class="header-page">02 / 06</div>
+                </header>
+
+                <div class="s2q-content">
+                    <h2 class="slide-title-serif reveal d1">我帶著兩個問題去請教</h2>
+
+                    <div class="s2q-grid">
+                        <article class="s2q-card reveal d2">
+                            <div class="s2q-label">問題一</div>
+                            <p class="s2q-body">為什麼 15 年來熱忱與工作態度始終如一？</p>
+                        </article>
+
+                        <article class="s2q-card reveal d3">
+                            <div class="s2q-label">問題二</div>
+                            <p class="s2q-body">團隊成員背景、個性差異極大，過半不聽話甚至叛逆，如何對每個人保持一樣的熱忱與專業？</p>
+                        </article>
+                    </div>
+
+                    <div class="s2q-note reveal d4">
+                        這兩個問題，也是我自己帶人時最卡的地方。
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- === SLIDE 3: 答案一 === -->
+        <section class="slide" aria-label="第 3 頁：答案一">
             <div class="warm-halo"></div>
             <div class="frame-box">
                 <header class="frame-header">
                     <div class="header-tag"><span class="amber-bar"></span><span>答案一｜使命感</span></div>
-                    <div class="header-page">02 / 05</div>
+                    <div class="header-page">03 / 06</div>
                 </header>
 
                 <div class="s2-content">
@@ -877,13 +937,13 @@ svg {
             </div>
         </section>
 
-        <!-- === SLIDE 3: 答案二 === -->
-        <section class="slide" aria-label="第 3 頁：答案二">
+        <!-- === SLIDE 4: 答案二 === -->
+        <section class="slide" aria-label="第 4 頁：答案二">
             <div class="warm-halo-bottom"></div>
             <div class="frame-box">
                 <header class="frame-header">
                     <div class="header-tag"><span class="amber-bar"></span><span>答案二｜團隊帶領</span></div>
-                    <div class="header-page">03 / 05</div>
+                    <div class="header-page">04 / 06</div>
                 </header>
 
                 <div class="s3-content">
@@ -929,13 +989,13 @@ svg {
             </div>
         </section>
 
-        <!-- === SLIDE 4: 答案三 === -->
-        <section class="slide" aria-label="第 4 頁：答案三">
+        <!-- === SLIDE 5: 答案三 === -->
+        <section class="slide" aria-label="第 5 頁：答案三">
             <div class="warm-halo"></div>
             <div class="frame-box">
                 <header class="frame-header">
                     <div class="header-tag"><span class="amber-bar"></span><span>答案三｜資深處長的歷程</span></div>
-                    <div class="header-page">04 / 05</div>
+                    <div class="header-page">05 / 06</div>
                 </header>
 
                 <div class="s4-content">
@@ -982,12 +1042,12 @@ svg {
             </div>
         </section>
 
-        <!-- === SLIDE 5: 我的收穫 === -->
-        <section class="slide" aria-label="第 5 頁：我的收穫">
+        <!-- === SLIDE 6: 我的收穫 === -->
+        <section class="slide" aria-label="第 6 頁：我的收穫">
             <div class="frame-box">
                 <header class="frame-header">
                     <div class="header-tag"><span class="amber-bar"></span><span>我的收穫</span></div>
-                    <div class="header-page">05 / 05</div>
+                    <div class="header-page">06 / 06</div>
                 </header>
 
                 <div class="s5-content">
@@ -1036,7 +1096,7 @@ svg {
 
 <div class="deck-controls" aria-label="簡報控制列">
     <button class="deck-btn" id="prevBtn" title="上一頁 (←)">←</button>
-    <span class="deck-counter" id="slideCounter">1 / 5</span>
+    <span class="deck-counter" id="slideCounter">1 / 6</span>
     <button class="deck-btn" id="nextBtn" title="下一頁 (→)">→</button>
 </div>
 
@@ -1173,7 +1233,7 @@ class InlineEditor {
 }
 
 new SlidePresentation();
-const editor = new InlineEditor('passion-slides-warm-humanist-v2');
+const editor = new InlineEditor('passion-slides-warm-humanist-v3');
 
 const hotzone = document.querySelector('.edit-hotzone');
 const editToggle = document.getElementById('editToggle');
