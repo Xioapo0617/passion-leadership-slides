@@ -274,19 +274,19 @@ svg {
 }
 
 .s1-sub {
-    font-size: 29px;
+    font-size: 26px;
     font-weight: 500;
-    line-height: 1.5;
+    line-height: 1.45;
     color: var(--ink-soft);
-    margin: 0 0 12px 0;
+    margin: 0 0 10px 0;
 }
 
 .s1-presenter {
-    font-size: 24px;
+    font-size: 23px;
     font-weight: 700;
     color: var(--accent-amber);
     letter-spacing: 0.04em;
-    margin: 0 0 32px 0;
+    margin: 0 0 28px 0;
 }
 
 .s1-questions {
@@ -459,12 +459,11 @@ svg {
 }
 
 .s3-left {
-    padding: 56px 56px;
+    padding: 48px 56px;
     border-right: 1px solid var(--rule-line);
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    gap: 56px;
+    justify-content: space-between;
 }
 
 .s3-right {
@@ -476,7 +475,7 @@ svg {
 
 .s3-reality-box {
     border-left: 4px solid var(--accent-amber);
-    padding: 32px 36px;
+    padding: 24px 32px;
     background: rgba(255, 255, 255, 0.42);
 }
 
@@ -484,15 +483,25 @@ svg {
     font-size: 21px;
     font-weight: 700;
     color: var(--accent-amber);
-    margin-bottom: 16px;
+    margin-bottom: 12px;
 }
 
 .s3-body-big {
     font-family: var(--font-serif);
     font-weight: 700;
-    font-size: 36px;
-    line-height: 1.6;
+    font-size: 32px;
+    line-height: 1.52;
     margin: 0;
+}
+
+.s3-quote-panel {
+    background: var(--bg-panel);
+    color: var(--bg-linen);
+    padding: 34px 38px;
+}
+
+.s3-quote-panel .s3-label {
+    color: var(--accent-warm);
 }
 
 .s3-tasks {
@@ -645,32 +654,49 @@ svg {
 .s5-right {
     background: var(--bg-panel);
     color: var(--bg-linen);
-    padding: 56px 56px;
+    padding: 52px 54px;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    gap: 36px;
+    justify-content: space-between;
+}
+
+.expectation-box {
+    border-left: 4px solid var(--accent-amber);
+    padding: 8px 0 8px 28px;
 }
 
 .encouragement-label {
     display: inline-flex;
     align-items: center;
-    gap: 16px;
-    font-size: 24px;
+    gap: 14px;
+    font-size: 22px;
     font-weight: 700;
     color: var(--accent-warm);
     letter-spacing: 0.06em;
+    margin-bottom: 16px;
+}
+
+.expectation-text {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 32px;
+    line-height: 1.55;
+    color: var(--bg-linen);
+    margin: 0;
+}
+
+.closing-quote-wrap {
+    padding-top: 32px;
+    border-top: 1px solid rgba(246, 242, 234, 0.22);
 }
 
 .closing-quote {
     font-family: var(--font-serif);
     font-weight: 900;
-    font-size: 54px;
-    line-height: 1.45;
-    color: var(--bg-linen);
-    margin: 0;
-    padding-top: 32px;
-    border-top: 1px solid rgba(246, 242, 234, 0.22);
+    font-size: 46px;
+    line-height: 1.4;
+    color: var(--accent-warm);
+    margin: 12px 0 0 0;
 }
 
 /* === DECK CONTROLS (OUTSIDE STAGE) === */
@@ -781,7 +807,7 @@ svg {
                             如何保持熱忱在<br>帶領團隊及保險業務
                         </h1>
                         <p class="s1-sub reveal d2">
-                            向資深處長請教的心得報告｜採訪對象：從業約 15 年的資深處長
+                            資深處長請教心得報告｜採訪對象：從業約 15 年
                         </p>
                         <p class="s1-presenter reveal d2">
                             報告人：蔡博丞
@@ -797,10 +823,6 @@ svg {
                                 <p class="s1-q-body">團隊成員背景、個性差異極大，過半不聽話甚至叛逆，如何對每個人保持一樣的熱忱與專業？</p>
                             </div>
                         </div>
-                    </div>
-
-                    <div class="s1-bottom reveal d4">
-                        <span>報告時間約 5 分鐘｜共 5 頁</span>
                     </div>
                 </div>
 
@@ -872,14 +894,21 @@ svg {
 
                 <div class="s3-content">
                     <div class="s3-left">
-                        <h2 class="slide-title-serif reveal d1" style="font-size: 56px;">
-                            先消化情緒，<br>再分化目標
+                        <h2 class="slide-title-serif reveal d1" style="font-size: 48px; white-space: nowrap;">
+                            先消化情緒，再分化目標
                         </h2>
 
                         <div class="s3-reality-box reveal d2">
                             <div class="s3-label">接受現實</div>
                             <p class="s3-body-big">
                                 每個人的情緒與家庭狀況會反覆發生，改變不了，也不用改變
+                            </p>
+                        </div>
+
+                        <div class="s3-quote-panel reveal d3">
+                            <div class="s3-label">處長原話</div>
+                            <p class="s3-body-big">
+                                「幫助人成功，會比自己成功更加的喜悅」
                             </p>
                         </div>
                     </div>
@@ -995,11 +1024,21 @@ svg {
                     </div>
 
                     <aside class="s5-right reveal d3">
-                        <div class="encouragement-label">
-                            <span class="amber-bar"></span>
-                            <span>處長的勉勵</span>
+                        <div class="expectation-box">
+                            <div class="encouragement-label">
+                                <span class="amber-bar"></span>
+                                <span>我的期許</span>
+                            </div>
+                            <p class="expectation-text">
+                                先當朋友，不當只追問業績的處長；<br>
+                                給自己一到兩年，帶團隊一起往上，成就自己
+                            </p>
                         </div>
-                        <p class="closing-quote">幫助人成功，<br>比自己成功更喜悅</p>
+
+                        <div class="closing-quote-wrap">
+                            <span style="font-size: 20px; color: var(--bg-linen); opacity: 0.72;">收尾金句</span>
+                            <p class="closing-quote">幫助人成功，<br>比自己成功更喜悅</p>
+                        </div>
                     </aside>
                 </div>
             </div>
