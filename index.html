@@ -212,6 +212,17 @@ svg {
 .d4 { transition-delay: 0.38s; }
 .d5 { transition-delay: 0.48s; }
 
+.step {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.6s var(--ease-soft), transform 0.6s var(--ease-soft);
+}
+
+.step.step-on {
+    opacity: 1;
+    transform: translateY(0);
+}
+
 /* === COMMON HEADER BAR === */
 .frame-header {
     display: flex;
@@ -694,9 +705,9 @@ svg {
 }
 
 .s5-txt .t-sub {
-    color: var(--ink-soft);
-    font-size: 26px;
-    font-weight: 500;
+    color: var(--ink);
+    font-size: 27px;
+    font-weight: 600;
 }
 
 .s5-right {
@@ -878,26 +889,26 @@ svg {
 
                 <div class="s5-content">
                     <div class="s5-left">
-                        <h2 class="slide-title-serif reveal d1" style="font-size: 54px;">我是蔡博丞</h2>
+                        <h2 class="slide-title-serif reveal d1" style="font-size: 54px;">我是蔡博丞（小蔡）</h2>
 
                         <div>
-                            <div class="s5-item reveal d2">
+                            <div class="s5-item step" data-step="1">
                                 <span class="s5-ord">01</span>
                                 <div class="s5-txt"><span class="t-kw">軍旅</span>｜士官到軍官 11 年<br><span class="t-sub">帶過 100 人以上的部隊</span></div>
                             </div>
-                            <div class="s5-item reveal d3">
+                            <div class="s5-item step" data-step="2">
                                 <span class="s5-ord">02</span>
                                 <div class="s5-txt"><span class="t-kw">保險</span>｜國泰人壽業務<br><span class="t-sub">進國泰滿一年</span></div>
                             </div>
-                            <div class="s5-item reveal d4">
+                            <div class="s5-item step" data-step="3">
                                 <span class="s5-ord">03</span>
                                 <div class="s5-txt"><span class="t-kw">現在</span>｜晉升處長培訓學員<br><span class="t-sub">尚未帶人，先把帶人的方法學好</span></div>
                             </div>
                         </div>
                     </div>
 
-                    <aside class="s5-right reveal d3">
-                        <div class="expectation-box">
+                    <aside class="s5-right">
+                        <div class="expectation-box step" data-step="4">
                             <div class="encouragement-label">
                                 <span class="amber-bar"></span>
                                 <span>我的主軸</span>
@@ -907,7 +918,7 @@ svg {
                             </p>
                         </div>
 
-                        <div class="closing-quote-wrap">
+                        <div class="closing-quote-wrap step" data-step="5">
                             <span style="font-size: 20px; color: var(--bg-linen); opacity: 0.72;">我的目標</span>
                             <p class="closing-quote">晉升處長，<br>帶一支自己的團隊</p>
                         </div>
@@ -929,23 +940,23 @@ svg {
                         <h2 class="slide-title-serif reveal d1" style="font-size: 48px;">你眼中的好主管，和我眼中的好主管</h2>
 
                         <div>
-                            <div class="s5-item reveal d2">
+                            <div class="s5-item step" data-step="1">
                                 <span class="s5-ord">01</span>
                                 <div class="s5-txt"><span class="t-kw">熱忱</span><br><span class="t-sub">不是逼出來的，是點燃的</span></div>
                             </div>
-                            <div class="s5-item reveal d3">
+                            <div class="s5-item step" data-step="2">
                                 <span class="s5-ord">02</span>
                                 <div class="s5-txt"><span class="t-kw">專業</span><br><span class="t-sub">讓夥伴願意信任，也讓客戶安心</span></div>
                             </div>
-                            <div class="s5-item reveal d4">
+                            <div class="s5-item step" data-step="3">
                                 <span class="s5-ord">03</span>
                                 <div class="s5-txt"><span class="t-kw">團隊</span><br><span class="t-sub">一起成長，一起走得更遠</span></div>
                             </div>
                         </div>
                     </div>
 
-                    <aside class="s5-right reveal d3">
-                        <div class="expectation-box">
+                    <aside class="s5-right">
+                        <div class="expectation-box step" data-step="4">
                             <div class="encouragement-label">
                                 <span class="amber-bar"></span>
                                 <span>我的理解</span>
@@ -955,7 +966,7 @@ svg {
                             </p>
                         </div>
 
-                        <div class="closing-quote-wrap">
+                        <div class="closing-quote-wrap step" data-step="5">
                             <span style="font-size: 20px; color: var(--bg-linen); opacity: 0.72;">我的定義</span>
                             <p class="closing-quote">好主管不是管人，<br>是點燃人。</p>
                         </div>
@@ -1007,34 +1018,34 @@ svg {
                 <div class="s2-content">
                     <h2 class="slide-title-serif reveal d1">熱忱不是心情，是使命感</h2>
 
-                    <div class="s2-flow reveal d2">
-                        <div class="s2-step">
+                    <div class="s2-flow">
+                        <div class="s2-stepNone step" data-step="1">
                             <div class="s2-step-num">01</div>
                             <div class="s2-step-text">找到使命</div>
                         </div>
-                        <div class="s2-arrow">→</div>
-                        <div class="s2-step">
+                        <div class="s2-arrow step" data-step="2">→</div>
+                        <div class="s2-stepNone step" data-step="2">
                             <div class="s2-step-num">02</div>
                             <div class="s2-step-text">產生責任</div>
                         </div>
-                        <div class="s2-arrow">→</div>
-                        <div class="s2-step is-dark">
+                        <div class="s2-arrow step" data-step="3">→</div>
+                        <div class="s2-step is-dark step" data-step="3">
                             <div class="s2-step-num">03</div>
                             <div class="s2-step-text">負責到底、不停下來</div>
                         </div>
                     </div>
 
-                    <div class="s2-resp-grid reveal d3">
-                        <div class="s2-resp-lead">怕屬員<br>收入不好</div>
-                        <div class="s2-resp-col">
+                    <div class="s2-resp-grid">
+                        <div class="s2-resp-lead step" data-step="1">怕屬員<br>收入不好</div>
+                        <div class="s2-resp-col step" data-step="2">
                             <div class="s2-resp-dir">對上</div>
                             <div class="s2-resp-val">不讓經理、協理失望</div>
                         </div>
-                        <div class="s2-resp-col">
+                        <div class="s2-resp-col step" data-step="2">
                             <div class="s2-resp-dir">對下</div>
                             <div class="s2-resp-val">不讓屬員失望</div>
                         </div>
-                        <div class="s2-resp-col">
+                        <div class="s2-resp-col step" data-step="3">
                             <div class="s2-resp-dir">身後</div>
                             <div class="s2-resp-val">不讓家人失望</div>
                         </div>
@@ -1229,6 +1240,7 @@ class SlidePresentation {
         this.prevBtn = document.getElementById('prevBtn');
         this.nextBtn = document.getElementById('nextBtn');
         this.currentSlide = 0;
+        this.stepState = {};
         this.wheelLock = false;
 
         this.setupStageScale();
@@ -1293,15 +1305,43 @@ class SlidePresentation {
         this.nextBtn.addEventListener('click', () => this.next());
     }
 
+    stepGroups(slide) {
+        const vals = Array.from(slide.querySelectorAll('.step')).map((el) => parseInt(el.dataset.step, 10));
+        return [...new Set(vals)].sort((a, b) => a - b);
+    }
+
+    applySteps() {
+        const slide = this.slides[this.currentSlide];
+        const groups = this.stepGroups(slide);
+        const shown = this.stepState[this.currentSlide] || 0;
+        slide.querySelectorAll('.step').forEach((el) => {
+            const gi = groups.indexOf(parseInt(el.dataset.step, 10));
+            el.classList.toggle('step-on', gi < shown);
+        });
+    }
+
     next() {
-        if (this.currentSlide < this.slides.length - 1) this.showSlide(this.currentSlide + 1);
+        const groups = this.stepGroups(this.slides[this.currentSlide]);
+        const shown = this.stepState[this.currentSlide] || 0;
+        if (shown < groups.length) {
+            this.stepState[this.currentSlide] = shown + 1;
+            this.applySteps();
+            return;
+        }
+        if (this.currentSlide < this.slides.length - 1) this.showSlide(this.currentSlide + 1, 'forward');
     }
 
     prev() {
-        if (this.currentSlide > 0) this.showSlide(this.currentSlide - 1);
+        const shown = this.stepState[this.currentSlide] || 0;
+        if (shown > 0) {
+            this.stepState[this.currentSlide] = shown - 1;
+            this.applySteps();
+            return;
+        }
+        if (this.currentSlide > 0) this.showSlide(this.currentSlide - 1, 'back');
     }
 
-    showSlide(index) {
+    showSlide(index, dir) {
         this.currentSlide = Math.max(0, Math.min(index, this.slides.length - 1));
         this.slides.forEach((slide, i) => {
             const active = i === this.currentSlide;
@@ -1309,6 +1349,9 @@ class SlidePresentation {
             slide.classList.toggle('visible', active);
         });
         this.counter.textContent = `${this.currentSlide + 1} / ${this.slides.length}`;
+        const total = this.stepGroups(this.slides[this.currentSlide]).length;
+        this.stepState[this.currentSlide] = dir === 'back' ? total : 0;
+        this.applySteps();
     }
 }
 
